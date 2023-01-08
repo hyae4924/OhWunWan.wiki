@@ -144,15 +144,15 @@ module.exports = {
       const squat_rank = squat_ranks_info.filter(
         item => item["Squat_1rm.user_id"] == user_id
       );
-      console.log(
-        "squat_rank::::::::::::",
-        squat_rank,
-        squat_ranks_info.length
-      );
+      // console.log(
+      //   "squat_rank::::::::::::",
+      //   squat_rank,
+      //   squat_ranks_info.length
+      // );
       //squat랭킹정보 넣기
       data.squat_rank = [squat_rank, squat_ranks_info.length];
 
-      console.log(data);
+      // console.log(data);
       //---------------------------------------------------------------------------------------------------------
 
       res.json({ message: "This is the user information", data });
@@ -223,7 +223,7 @@ module.exports = {
           }
         }
       }
-      console.log(":::::::::::::ohwunwans:", ohwunwans);
+      // console.log(":::::::::::::ohwunwans:", ohwunwans);
       return res.json({ message: "ok", data: ohwunwans });
     } catch (err) {
       console.log(err);
@@ -637,15 +637,14 @@ module.exports = {
 
   patch: async (req, res) => {
     try {
-      console.log(req.body);
+      // console.log(req.body);
       if (!req.body.user_id)
         return res.status(400).json({ message: "Bad Request!" });
       const { user_id } = req.body;
-      console.log(user_id);
+      // console.log(user_id);
 
       //nickname , 프로필 사진 둘다 바꾸는 경우
       if (req.body.nickname && req.file) {
-        console.log(1111111111111);
         const { nickname } = req.body;
         const { location } = req.file;
         await User.update(
@@ -662,7 +661,6 @@ module.exports = {
       //nickname만 바꾸는 경우
       else if (req.body.nickname) {
         const { nickname } = req.body;
-        // console.log(2222222222)
         await User.update(
           {
             nickname,
@@ -675,7 +673,6 @@ module.exports = {
 
       //프로필 사진만 바꾸는 경우
       else if (req.file.location) {
-        // console.log(333333333333333333)
         const { location } = req.file;
         await User.update(
           {
@@ -696,7 +693,7 @@ module.exports = {
   delete: async (req, res) => {
     try {
       const { user_id } = req.params;
-      console.log(user_id);
+      // console.log(user_id);
       await User.destroy({
         where: { id: user_id },
       });
