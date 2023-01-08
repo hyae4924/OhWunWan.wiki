@@ -298,7 +298,7 @@ module.exports = {
           }
         }
       }
-      console.log(":::::::::::::feedbacks:", feedbacks);
+      // console.log(":::::::::::::feedbacks:", feedbacks);
       return res.json({ message: "ok", data: feedbacks });
     } catch (err) {
       console.log(err);
